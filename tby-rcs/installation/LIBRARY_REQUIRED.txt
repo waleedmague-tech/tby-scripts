@@ -1,0 +1,16 @@
+TBY RCS REQUIRES tby_lib
+
+If FiveM says it could not find dependency tby_lib:
+
+1. Download tby_lib from your TBY Scripts package. The combined download includes it.
+2. Place the whole tby_lib folder inside your server's resources. Keep that exact name.
+3. Put ensure tby_lib BEFORE ensure tby-rcs in server.cfg.
+4. Keep dependency 'tby_lib' in the RCS fxmanifest.lua (already included).
+5. Refresh your resources, start tby_lib, then start/restart RCS.
+
+For the author's city_rcs version, use ensure city_rcs instead of ensure tby-rcs.
+Do not run both RCS versions together.
+
+FiveM blocks a completely missing hard dependency before custom Lua can run.
+The built-in error names tby_lib; these are the steps to fix it.
+An installed but incompatible library requires the matching tby_lib API 1 release.

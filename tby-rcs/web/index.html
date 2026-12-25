@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TBY RCS</title>
+    <link rel="stylesheet" href="style.css?v=2.0.3" />
+  </head>
+  <body>
+    <aside id="hud" hidden aria-label="TBY RCS status">
+      <div class="hud-brand">
+        <strong>TBY<span>RCS</span></strong
+        ><small>FLIGHT CONTROL</small>
+      </div>
+      <div class="hud-fuel">
+        <div class="hud-fuel-top">
+          <span>PROPELLANT</span
+          ><strong><span id="amount">100</span><span id="unit">%</span></strong>
+        </div>
+        <div
+          class="track"
+          role="progressbar"
+          aria-label="Propellant"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="100"
+        >
+          <i id="fill"></i>
+        </div>
+      </div>
+      <div class="hud-state">
+        <span id="enabled">STANDBY</span><span id="status">Ready</span>
+      </div>
+      <div class="hud-shortcuts">
+        <span><kbd>Q</kbd>Power</span><span><kbd>F7</kbd>Controls</span>
+      </div>
+    </aside>
+    <main id="overlay" hidden>
+      <section
+        class="panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="title"
+        tabindex="-1"
+      >
+        <div class="panel-content">
+          <header class="panel-head">
+            <div>
+              <span class="eyebrow">TBY SCRIPTS / VEHICLE SYSTEMS</span>
+              <h1 id="title">RCS <span>Control</span></h1>
+              <p>Precision. In every direction.</p>
+            </div>
+            <button id="close" aria-label="Close controls" title="Close">
+              ×
+            </button>
+          </header>
+          <div class="connection">
+            <span id="module-state"><i></i>Module connected</span
+            ><span>REACTION CONTROL SYSTEM</span>
+          </div>
+          <div id="installed-content">
+            <section class="system-overview" aria-label="Propellant level">
+              <div class="fuel-title">
+                <div>
+                  <span class="eyebrow">PROPELLANT</span>
+                  <p>Ready for the next move.</p>
+                </div>
+                <strong
+                  ><span id="menu-amount">100</span><small>%</small></strong
+                >
+              </div>
+              <div class="menu-track"><i></i></div>
+              <span id="menu-status" class="sr-only">System in standby</span>
+            </section>
+            <button
+              id="toggle"
+              class="power-control"
+              type="button"
+              aria-label="Enable RCS"
+              aria-pressed="false"
+            >
+              <span class="power-copy"
+                ><strong>System power</strong
+                ><small id="power-caption">Ready when you are</small></span
+              >
+              <span class="power-action"
+                ><span id="power-word">OFF</span
+                ><span class="switch" aria-hidden="true"><i></i></span
+              ></span>
+            </button>
+          </div>
+          <div id="install-note" hidden>
+            <h2>No module installed</h2>
+            <p>
+              Park in your own vehicle and use an RCS module from your
+              inventory.
+            </p>
+          </div>
+          <section class="controls" aria-label="Default controls">
+            <div class="controls-heading">
+              <h2>Take control</h2>
+              <span>DEFAULT KEYS</span>
+            </div>
+            <div class="control-grid">
+              <div class="control">
+                <span
+                  ><strong>Power</strong
+                  ><small>Tap; hold for radio</small></span
+                ><kbd>Q</kbd>
+              </div>
+              <div class="control">
+                <span><strong>Lift</strong><small>Hold to rise</small></span
+                ><kbd>SPACE</kbd>
+              </div>
+              <div class="control">
+                <span
+                  ><strong>Flip</strong
+                  ><small>Hold Space for backward</small></span
+                ><kbd>SHIFT + W / S</kbd>
+              </div>
+              <div class="control">
+                <span><strong>Roll</strong><small>Left / right</small></span
+                ><kbd>SHIFT + A / D</kbd>
+              </div>
+            </div>
+            <p class="tip">
+              <i></i>Hold S to brake. Tap a trick once; hold to repeat.
+            </p>
+          </section>
+          <footer class="panel-footer">
+            <div>
+              <span class="engine-dot"></span
+              ><span id="engine-state">Start the engine</span
+              ><span id="plate">—</span>
+            </div>
+            <span><kbd>F7</kbd><kbd>ESC</kbd>Close</span>
+          </footer>
+          <span id="stabilization-label" class="sr-only"
+            >AUTOMATIC STABILIZATION</span
+          >
+          <p id="feedback" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+    <script src="app.js?v=2.0.3"></script>
+  </body>
+</html>
