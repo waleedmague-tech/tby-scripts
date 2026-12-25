@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS tby_security_agencies (
+    citizenid VARCHAR(64) NOT NULL,
+    revision INT UNSIGNED NOT NULL DEFAULT 0,
+    agency LONGTEXT NOT NULL,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (citizenid),
+    CONSTRAINT tby_security_agency_json CHECK (JSON_VALID(agency))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
